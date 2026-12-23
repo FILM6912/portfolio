@@ -26,9 +26,8 @@ p{color:var(--muted)}.hero p{max-width:min(90%,540px);font-size:18px}
 .actions{margin-top:30px;gap:14px}.actions a{display:flex;gap:18px;justify-content:center}
 .cta,.outline{padding:11px 24px;border-radius:12px}.cta{background:var(--accent);color:var(--bg)}.outline{border:1px solid var(--line)}
 .cta:hover{background:var(--ink);color:var(--bg)}.outline:hover{border-color:var(--accent)}
-.portrait{position:relative;width:92%;justify-self:end;aspect-ratio:1;overflow:hidden;border-radius:50% 50% 24px 24px;background:radial-gradient(ellipse at 50% 86%,#85ffe4,#248782 48%,#0d313e 80%);border:1px solid #43ceaf77}
-.portrait:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#afffff24 1px,transparent 1px),linear-gradient(90deg,#afffff24 1px,transparent 1px);background-size:32px 32px;background-position:center;transform:perspective(400px) rotateX(24deg) scale(1.35)}
-.portrait img{position:absolute;bottom:0;width:109%;height:auto;left:-4.5%;filter:saturate(.78)}
+.portrait{width:100%;justify-self:end;align-self:end}
+.portrait img{display:block;width:100%;height:auto}
 #about,.challenge{display:grid;grid-template-columns:36% 1fr}
 .rows article{padding:22px 0;border-bottom:1px solid var(--line)}.rows article:last-child{border:0}
 .tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{font:600 13px/1.6 Manrope,sans-serif;border-radius:7px;background:var(--tint);color:var(--accent);padding:4px 10px}
