@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#443695"/><stop offset="1" stop-color="#171337"/></radialGradient>
+    <linearGradient id="light"><stop stop-color="#7e75ff"/><stop offset=".5" stop-color="#9ffeff"/><stop offset="1" stop-color="#f58dff"/></linearGradient>
+    <path id="pulse" d="M-10 180 Q120 180 162 129 T250 200 T316 130 T390 164 T490 180 T610 170" fill="none" stroke="url(#light)" stroke-width="2"/>
+    <g id="set"><use href="#pulse"/><use href="#pulse" y="5"/><use href="#pulse" y="10"/><use href="#pulse" y="15"/></g>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <g transform="rotate(-8 300 180)"><use href="#set"/><use href="#set" transform="rotate(4 300 180)"/><use href="#set" transform="rotate(8 300 180)"/><use href="#set" transform="rotate(12 300 180)"/><use href="#set" transform="rotate(16 300 180)"/></g>
+</svg>

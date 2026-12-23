@@ -1,0 +1,16 @@
+.grid,.flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card,.flow li{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.card,.info{display:flex;flex-direction:column}.info{padding:22px;flex:1}.info p{font-weight:400;flex:1}
+.info h3{margin-top:18px}.info strong{margin-top:24px;color:var(--accent)}
+.cover{aspect-ratio:1.65;overflow:hidden;display:grid;place-items:center;background:#15a5fb;position:relative}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform .35s}
+.cover[data-id=shrimp-health] img{width:86%;object-fit:contain;object-position:center}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-4px)}.card:hover img{transform:scale(1.045)}
+.back{display:inline-flex;padding:20px 0;color:var(--muted)}
+.case{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding-top:26px}
+.case h1{font-size:clamp(32px,4.6vw,66px);letter-spacing:-.04em;line-height:1.35;overflow-wrap:anywhere}
+.case .cover{border-radius:24px}.case p,.challenge p{font-size:19px}.case .tags{margin-top:24px}
+.flow ol{list-style:none;padding:0}.flow li{padding:26px}.flow h3{margin-top:15px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:32px 0;border-bottom:1px solid var(--line)}.next h3{margin:0}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li{padding:16px}}
+@media(max-width:740px){.grid,.flow ol,.case{grid-template-columns:1fr;gap:20px}.case{padding-top:8px}.case p,.challenge p{font-size:17px}}
