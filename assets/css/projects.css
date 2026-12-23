@@ -14,3 +14,15 @@
 .next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:32px 0;border-bottom:1px solid var(--line)}.next h3{margin:0}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li{padding:16px}}
 @media(max-width:740px){.grid,.flow ol,.case{grid-template-columns:1fr;gap:20px}.case{padding-top:8px}.case p,.challenge p{font-size:17px}}
+#gallery h2{margin-bottom:4px}
+#gallery .grid{margin-top:24px}
+.shot,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot{display:block;text-align:left;align-self:start}
+.shot:hover{border-color:var(--accent)}
+.shot img{display:block;width:100%;aspect-ratio:1.75;object-fit:contain;background:#101216}
+.shot span{display:block;padding:16px}.shot small{margin-right:8px}
+dialog{padding:0;width:min(96vw,1400px);max-height:95dvh;overflow:auto}
+dialog::backdrop{background:#02050bea}
+dialog img{display:block;width:100%;height:auto;max-height:78dvh;object-fit:contain}
+.bar{display:flex;align-items:center;padding:8px}.bar span{flex:1;text-align:center;font-size:14px}.bar button{font-size:23px}
+html:has(dialog[open]){overflow:hidden}

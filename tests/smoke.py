@@ -22,6 +22,16 @@ with sync_playwright() as pw:
             assert page.locator('.case h1').inner_text() == name
             page.reload(wait_until='networkidle')
             assert page.locator('.flow li').count() == 3
+            shots = page.locator('.shot')
+            assert shots.count() == 3
+            for j in range(3):
+                shots.nth(j).click()
+                assert page.locator('dialog[open] img').get_attribute('src') == shots.nth(j).locator('img').get_attribute('src')
+                page.locator('.forward').click()
+                assert page.locator('dialog img').get_attribute('src') == shots.nth((j+1)%3).locator('img').get_attribute('src')
+                page.keyboard.press('ArrowLeft')
+                page.keyboard.press('Escape')
+                assert not page.locator('dialog').is_visible()
         for lang in ['en', 'zh-Hans', 'th']:
             page.click(f'button[lang="{lang}"]')
             assert page.locator('html').get_attribute('lang') == lang
@@ -32,7 +42,7 @@ with sync_playwright() as pw:
                     page.set_viewport_size({'width':width, 'height':900})
                     page.evaluate('document.fonts.ready')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (index, lang, width)
-        assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth)')
+        page.evaluate('Promise.all([...document.querySelectorAll("img[src]")].map(i=>i.decode()))')
         if index >= 0:
             page.click('.next')
             assert page.locator('.case h1').inner_text() != name

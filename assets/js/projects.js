@@ -53,6 +53,7 @@ function showProjects(lang) {
       </div>
       ${cover(project)}
     </section>
+    <section id="gallery" hidden></section>
     <section class="challenge"><h2>${labels.problem[lang]}</h2><p>${project.problem[lang]}</p></section>
     <section class="flow">
       <h2>${labels.flow[lang]}</h2>
@@ -61,4 +62,43 @@ function showProjects(lang) {
       </ol>
     </section>
     <a class="next" href="${link(next)}"><small>${labels.next[lang]}</small><h3>${next.title[lang]} →</h3></a>`;
+  if (project.gallery?.length) showGallery(project.gallery, lang);
+}
+
+function showGallery(images, lang) {
+  const section = document.querySelector('#gallery');
+  const title = ['ภาพตัวอย่างการใช้งาน','Product screenshots','界面预览'][lang];
+  const note = ['คลิกเพื่อขยายภาพ · ปิดบังข้อมูลภายในบางส่วนแล้ว','Select to enlarge · Internal details have been obscured','点击放大 · 部分内部信息已隐藏'][lang];
+  const src = name => `assets/images/gallery/${name}.webp`;
+  section.hidden = false;
+  section.innerHTML = `<h2>${title}</h2><p>${note}</p>
+    <div class="grid">${images.map(([name,...text], i) => `
+      <button class="shot" aria-haspopup="dialog"><img src="${src(name)}" alt="">
+        <span><small>0${i+1}</small> ${text[lang]} ⤢</span></button>`).join('')}</div>
+    <dialog aria-label="${title}"><div class="bar">
+      <button class="prev" aria-label="${['ภาพก่อนหน้า','Previous','上一张'][lang]}">←</button>
+      <span aria-live="polite"></span>
+      <button class="forward" aria-label="${['ภาพถัดไป','Next','下一张'][lang]}">→</button>
+      <button class="close" aria-label="${['ปิด','Close','关闭'][lang]}">×</button>
+    </div><img alt=""></dialog>`;
+  const dialog = section.querySelector('dialog');
+  const img = dialog.querySelector('img');
+  let current = 0;
+  function display(i) {
+    current = (i + images.length) % images.length;
+    const [name,...text] = images[current];
+    img.src = src(name);
+    img.alt = text[lang];
+    dialog.querySelector('span').textContent = `${current+1}/${images.length} · ${text[lang]}`;
+  }
+  section.querySelectorAll('.shot').forEach((button, i) => {
+    button.onclick = () => { display(i); dialog.showModal(); };
+  });
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.querySelector('.prev').onclick = () => display(current-1);
+  dialog.querySelector('.forward').onclick = () => display(current+1);
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft') display(current-1);
+    if (e.key === 'ArrowRight') display(current+1);
+  };
 }

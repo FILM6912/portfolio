@@ -2,6 +2,11 @@
 const projects = [
   {
     id: 'corporate-brain', company: 'A.I.Technology', image: 'brain.webp',
+    gallery: [
+      ['login','เข้าสู่ระบบ Corporate Brain','Corporate Brain sign-in','登录界面'],
+      ['search','ค้นหาความรู้ในองค์กร','Knowledge search','企业知识检索'],
+      ['answer','คำตอบพร้อมภาพจากคู่มือ','Answer with a manual illustration','附带手册插图的回答']
+    ],
     title: ['Corporate Brain', 'Corporate Brain', 'Corporate Brain'],
     tags: ['AI Agent', 'RAG', 'LLM'],
     summary: ['ผู้ช่วยค้นความรู้ในองค์กรที่แสดงเอกสารอ้างอิงพร้อมคำตอบ', 'An internal search assistant that answers questions with source documents.', '提供答案和参考文档的企业知识助手。'],
@@ -14,6 +19,11 @@ const projects = [
   },
   {
     id: 'shrimp-health', company: 'Weaverbase', image: 'fish.webp',
+    gallery: [
+      ['telemed','หน้าแรกของระบบ Telemedicine','Telemedicine home','远程诊疗首页'],
+      ['intake','เลือกอาการและแนบภาพกุ้ง','Symptoms and photo upload','选择症状并上传图片'],
+      ['assessment','ผลคัดกรองและคำแนะนำ','Screening results and guidance','筛查结果和建议']
+    ],
     title: ['ระบบประเมินโรคกุ้ง', 'Shrimp Health', '虾病风险评估'],
     tags: ['Telemedicine', 'AI'],
     summary: ['ระบบของกรมประมงที่ช่วยเกษตรกรประเมินความเสี่ยงโรคกุ้งเบื้องต้น', 'A disease risk screening tool for shrimp farmers, developed for Thailand’s Department of Fisheries.', '为泰国渔业厅开发的养虾场疾病风险初筛工具。'],
@@ -26,6 +36,11 @@ const projects = [
   },
   {
     id: 'meeting-ai', company: 'A.I.Technology', image: 'wave.svg',
+    gallery: [
+      ['transcript','บทถอดเสียงและสรุปการประชุม','Transcript and summary','文字记录与摘要'],
+      ['actions','ตารางงานที่ต้องติดตาม','Action items','待办事项'],
+      ['export','ตัวอย่างรายงาน PDF','PDF report preview','PDF 报告预览']
+    ],
     title: ['ผู้ช่วยสรุปการประชุม', 'Meeting Assistant', '会议助手'],
     tags: ['ASR', 'NLP', 'PDF'],
     summary: ['เปลี่ยนเสียงประชุมเป็นบันทึกการสนทนา สรุปประเด็นและงานที่ต้องติดตาม', 'Turn meeting audio into a transcript, decisions and follow-up tasks.', '把会议录音整理为文字记录、决策和待办事项。'],
